@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { BackHandler } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
+import registerNNPushToken from 'native-notify';
 
 const Index = () => {
+  registerNNPushToken(32895, 'eQ7FSZRJCCGhPQvZAV0Fcb');
   const webViewRef = useRef<WebView>(null);
   const [canGoBack, setCanGoBack] = useState(false);
 
