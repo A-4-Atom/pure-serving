@@ -1,11 +1,27 @@
+import { usePushNotifications } from "@/hooks/usePushNotifications";
 import React, { useEffect, useRef, useState } from "react";
 import { BackHandler } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
-import registerNNPushToken from 'native-notify';
 
 const Index = () => {
-  registerNNPushToken(32895, 'eQ7FSZRJCCGhPQvZAV0Fcb');
+  const { expoPushToken, notification } = usePushNotifications();
+
+  // Optional: Log token for testing
+  useEffect(() => {
+    if (expoPushToken) {
+      console.log("Push token:", expoPushToken.data);
+    }
+  }, [expoPushToken]);
+
+  // Optional: Handle notification taps
+  useEffect(() => {
+    if (notification) {
+      console.log("Notification received:", notification);
+      // Add navigation or other logic here
+    }
+  }, [notification]);
+
   const webViewRef = useRef<WebView>(null);
   const [canGoBack, setCanGoBack] = useState(false);
 

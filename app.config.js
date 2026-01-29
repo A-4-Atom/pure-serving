@@ -40,6 +40,13 @@ export default {
           backgroundColor: "#ffffff",
         },
       ],
+      [
+        "expo-notifications",
+        {
+          icon: "./assets/images/icon.png",
+          color: "#E6F4FE",
+        },
+      ]
     ],
     experiments: {
       typedRoutes: true,
